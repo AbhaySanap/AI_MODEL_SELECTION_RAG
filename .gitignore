@@ -1,4 +1,6 @@
 .env
 .venv/
+venv/
 chromadb/
+chroma_db/
 __pycache__/

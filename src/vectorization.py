@@ -11,7 +11,12 @@ class Vectorizer:
     def __init__(self):
         pass
     def hfembedder(self, chunks=None):
-        embedding_model = HuggingFaceEmbeddings(model_name = EMBEDDING_MODEL)
+        # The embedding model is downloaded during setup.  Loading from the
+        # local cache avoids a network check every time the RAG app starts.
+        embedding_model = HuggingFaceEmbeddings(
+            model_name=EMBEDDING_MODEL,
+            model_kwargs={"local_files_only": True},
+        )
 
         if Path(CHROMA_DIR).exists():
             print("Loading existing Chroma DB...")

@@ -14,7 +14,7 @@ EMBEDDING_MODEL="sentence-transformers/all-MiniLM-L6-v2"
 QA_MODEL="deepset/roberta-base-squad2"
 TOP_K=3
 
-load_dotenv()ṭṭ
+load_dotenv()
 HF_TOKEN = os.getenv("HF_TOKEN")
 
 documents=[]
@@ -86,4 +86,3 @@ while True:
         print(f"{i}.{source} page {page}")
 
     print("-"*60)
-
